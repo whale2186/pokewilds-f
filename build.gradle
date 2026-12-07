@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application' version '8.4.2' apply false
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+ext {
+    appName = "PokeWilds"
+    gdxVersion = '1.11.0'
+    controllersVersion = '2.2.2'
+    kryonetVersion = '2.22.0-RC1'
+    gsonVersion = '2.9.1'
+    ztZipVersion = '1.15'
+    appdirsVersion = '1.2.2'
+}

@@ -12,18 +12,19 @@ An unofficial PokeWilds v0.8.11 modification focused on multiplayer and quality-
 
 ## Download and play
 
-Download the **v0.1.4** package for your operating system, then extract the entire archive into a writable folder. **Java 11 is bundled; no separate Java installation is needed.**
+Download **v1.0.0** below. Extract the desktop ZIP to a writable folder. Windows and Linux builds include Java 11.
 
 | Platform | Download | Launch |
 |---|---|---|
-| Windows x64 | [Windows ZIP](https://github.com/whale2186/pokewilds-f/releases/download/v0.1.4/pokewilds-f-v0.1.4-windows-x64.zip) | Double-click `pokewilds-f.exe` |
-| Linux x64 (glibc) | [Linux tar.gz](https://github.com/whale2186/pokewilds-f/releases/download/v0.1.4/pokewilds-f-v0.1.4-linux-x64.tar.gz) | Run `./start-client.sh` or `bash start-client.sh` |
+| Windows x64 | [Windows ZIP](https://github.com/whale2186/pokewilds-f/releases/download/v1.0.0/pokewilds-f-v1.0.0-windows-x64.zip) | Double-click `pokewilds-f.exe` |
+| Linux x64 (glibc) | [Linux ZIP](https://github.com/whale2186/pokewilds-f/releases/download/v1.0.0/pokewilds-f-client-v1.0.0-linux-x64.zip) | Run `./start-client.sh` or `bash start-client.sh` |
+| Android (5.0+) | [Android APK](https://github.com/whale2186/pokewilds-f/releases/download/v1.0.0/pokewilds-f-v1.0.0-android.apk) | Install APK, launch `PokeWilds` |
 
 Keep `jre/`, `lib/`, `config/`, and the launcher together. Windows launchers are unsigned. To join multiplayer, choose **JOIN**, open **Servers (A)**, add the server's address and TCP port (default **54555**), and select it.
 
-Saves, settings and player identity are stored in the extracted folder's `runtime/`, not your home directory. Preserve that directory when upgrading. `PW_RUNTIME` can select an existing absolute runtime directory. Keep separate runtime directories for different local players. Windows client startup output is recorded in `runtime/launcher.log`.
+Keep your save folder when upgrading. Windows uses `runtime/`. The Linux ZIP uses `game_data/` for new installs and recognizes an existing `runtime/`. `PW_RUNTIME` overrides the location. The Linux ZIP also includes `pokewilds-client-updater`. See the [launcher guide](distribution/launcher/README.md).
 
-Linux desktop execution and loopback multiplayer are tested. Windows package smoke checks can be run under Wine; this does not establish native-Windows graphical compatibility. The client needs a working desktop/OpenGL environment; the dedicated server does not. No Android APK or macOS package is included in v0.1.4. Earlier portable v0.1.0 packages remain available and require a separately installed Java runtime.
+Linux desktop execution and loopback multiplayer are tested. Windows package smoke checks can be run under Wine; this does not establish native-Windows graphical compatibility. The client needs a working desktop/OpenGL environment; the dedicated server does not. Native Android APK builds are provided with full multi-touch on-screen Game Boy controls and hardware gamepad support. Earlier portable v0.1.0 packages remain available and require a separately installed Java runtime.
 
 ## Features
 
@@ -79,8 +80,25 @@ bash scripts/dev.sh build
 bash scripts/dev.sh run
 python3 -m unittest discover -s tests -v
 python3 scripts/fetch-java-runtimes.py
-python3 scripts/package-release.py --version v0.1.4 --kind client --platform all
+python3 scripts/package-release.py --version v1.0.0 --kind client --platform all
 ```
+
+### Android build
+
+Build with JDK 17 or later, Android SDK Platform 35, and the upstream asset checkout in `pokewilds/`. For a signed release, create `android/signing.properties` with `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`. Keep the signing file and keystore local.
+
+```bash
+# Build debug APK
+./gradlew :android:assembleDebug
+
+# Build and sign release APK
+./gradlew :android:assembleRelease
+
+# Or package release APK with checksum:
+python3 scripts/package-release.py --version v1.0.0 --platform android
+```
+
+The output APK is generated at `android/build/outputs/apk/release/android-release.apk` (and `build/releases/<version>/pokewilds-f-<version>-android.apk`). Supports Android 5.0+ (API 21+) with ARMv7, ARM64, x86, and x86_64 architectures. Features responsive Game Boy on-screen multi-touch controls (adaptive for both landscape and portrait) and auto-detects physical Bluetooth/USB gamepads.
 
 Compilation targets Java 8 bytecode. The tested execution environment is Java 11 on Linux. Graphical integration tests need a working X display. Platform packaging includes checksum-pinned Eclipse Temurin JREs with their notices; it excludes local saves, profiles and credentials. Windows .exe bootstraps are cross-compiled using `x86_64-w64-mingw32-gcc` (MinGW-w64).
 

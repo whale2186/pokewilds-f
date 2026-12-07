@@ -1,0 +1,29 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+            exclude 'com/pkmngen/game/desktop/**'
+        }
+    }
+}
+
+dependencies {
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$controllersVersion"
+    api "com.esotericsoftware:kryonet:$kryonetVersion"
+    api "com.google.code.gson:gson:$gsonVersion"
+    api "org.zeroturnaround:zt-zip:$ztZipVersion"
+    api "net.harawata:appdirs:$appdirsVersion"
+    api "org.jetbrains:annotations:24.0.0"
+}
